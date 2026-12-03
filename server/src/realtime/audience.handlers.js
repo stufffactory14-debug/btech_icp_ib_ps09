@@ -30,8 +30,8 @@ function respond(socket, acknowledge, response) {
   else socket.emit(AUDIENCE_ERROR_EVENT, publicResponse);
 }
 
-function getDeviceHash(socket, payload) {
-  return socket.data?.deviceHash ?? payload.deviceHash;
+function getDeviceHash(socket) {
+  return socket.data?.deviceHash;
 }
 
 function getVoteCounts(poll) {
@@ -62,7 +62,7 @@ export function registerAudienceHandlers(io, socket, {
 } = {}) {
   socket.on('audience:react', async (payload = {}, acknowledge) => {
     try {
-      const deviceHash = getDeviceHash(socket, payload);
+      const deviceHash = getDeviceHash(socket);
       if (!deviceHash) throw makeError('VALIDATION_ERROR', 'A device hash is required');
       if (typeof payload.reaction !== 'string' || payload.reaction.trim().length === 0) {
         throw makeError('VALIDATION_ERROR', 'Reaction is required');
@@ -92,7 +92,7 @@ export function registerAudienceHandlers(io, socket, {
 
   socket.on('audience:vote', async (payload = {}, acknowledge) => {
     try {
-      const deviceHash = getDeviceHash(socket, payload);
+      const deviceHash = getDeviceHash(socket);
       if (!deviceHash) throw makeError('VALIDATION_ERROR', 'A device hash is required');
       if (typeof authorizeAudience === 'function' && !(await authorizeAudience(socket, payload))) {
         throw makeError('FORBIDDEN', 'Audience access is required', 403);

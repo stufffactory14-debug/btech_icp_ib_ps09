@@ -81,6 +81,28 @@ test('audience reactions are rate limited per device hash', async () => {
   assert.equal(io.emitted.length, 2);
 });
 
+test('audience handlers do not trust a device hash supplied in the payload', async () => {
+  const socket = makeSocket(undefined);
+  const io = makeIo();
+  registerAudienceHandlers(io, socket, {
+    getPoll: async () => ({ options: ['yes'], votes: { yes: 0 }, voterHashes: [] })
+  });
+
+  const responses = [];
+  await socket.handlers.get('audience:react')(
+    { pitchId: 'pitch-untrusted-device', reaction: 'clap', deviceHash: 'spoofed-hash' },
+    (response) => responses.push(response)
+  );
+  await socket.handlers.get('audience:vote')(
+    { pitchId: 'pitch-untrusted-device', pollId: 'poll-untrusted-device', option: 0, deviceHash: 'spoofed-hash' },
+    (response) => responses.push(response)
+  );
+
+  assert.equal(responses.length, 2);
+  assert.ok(responses.every((response) => response.error.code === 'VALIDATION_ERROR'));
+  assert.equal(io.emitted.length, 0);
+});
+
 test('poll result broadcasts are throttled to one per second', () => {
   const io = makeIo();
   const broadcasts = new Map();
