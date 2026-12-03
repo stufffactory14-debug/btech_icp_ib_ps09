@@ -6,7 +6,6 @@ const AUDIENCE_ERROR_EVENT = 'audience:error';
 const reactionTimes = new Map();
 const votedDevices = new Set();
 const lastPollBroadcasts = new Map();
-
 function responseError(error) {
   return {
     success: false,
