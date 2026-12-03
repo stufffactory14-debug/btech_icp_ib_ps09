@@ -7,6 +7,8 @@ export const STAGE_EVENTS = Object.freeze([
   'offer:updated'
 ]);
 
+
+
 export function pitchRoomName(pitchId) {
   if (pitchId === undefined || pitchId === null || String(pitchId).length === 0) {
     throw new TypeError('pitchId is required');
