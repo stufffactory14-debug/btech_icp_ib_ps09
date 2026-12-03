@@ -4,6 +4,7 @@ import { Upload, CheckCircle2 } from 'lucide-react'
 import { startups } from '../data/fixtures'
 import { Toast } from '../components/Shared'
 import api from '../services/api'
+import { formatMoney, impliedValuation } from '../services/valuation'
 
 export default function Startup() {
   const { id } = useParams()
@@ -27,7 +28,7 @@ export default function Startup() {
     return () => { active = false }
   }, [id])
   const update = (event) => setMetrics({ ...metrics, [event.target.name]: Number(event.target.value) })
-  const valuation = useMemo(() => metrics.equityPct > 0 ? metrics.askAmount / (metrics.equityPct / 100) : 0, [metrics.askAmount, metrics.equityPct])
+  const valuation = useMemo(() => impliedValuation(metrics.askAmount, metrics.equityPct), [metrics.askAmount, metrics.equityPct])
   const monthlyMultiple = metrics.monthlyRevenue > 0 ? valuation / (metrics.monthlyRevenue * 12) : 0
   const uploadDeck = (event) => {
     const file = event.target.files?.[0]
@@ -67,7 +68,7 @@ export default function Startup() {
       </section>
       <section className="card valuation-card">
         <span className="eyebrow">LIVE CALCULATION</span>
-        <h2>${valuation.toLocaleString(undefined, { maximumFractionDigits: 0 })}</h2>
+        <h2>{formatMoney(valuation)}</h2>
         <p>Implied post-money valuation</p>
         <div><span>Annual revenue multiple</span><b>{monthlyMultiple.toFixed(1)}×</b></div>
       </section>

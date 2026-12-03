@@ -1,5 +1,6 @@
+import { formatMoney, impliedValuation } from '../services/valuation'
+
 export default function OffersBoard({ offers, onRespond, readonly = false }) {
-  const valuation = (amount, equity) => equity ? amount / (equity / 100) : 0
   if (!offers.length) return <div className="offers-empty">Waiting for shark offers...</div>
   return <div className="offers-board">
     {offers.map((offer) => <article className="offer-card" key={offer.id}>
@@ -7,8 +8,8 @@ export default function OffersBoard({ offers, onRespond, readonly = false }) {
       <div className="offer-main">
         <strong>{offer.sharkName}</strong>
         <p>{offer.type} OFFER</p>
-        <b>${offer.amount.toLocaleString()} <span>for {offer.equityPct}%</span></b>
-        <small>Implied valuation ${valuation(offer.amount, offer.equityPct).toLocaleString(undefined, { maximumFractionDigits: 0 })}</small>
+        <b>{formatMoney(offer.amount)} <span>for {offer.equityPct}%</span></b>
+        <small>Implied valuation {formatMoney(impliedValuation(offer.amount, offer.equityPct))}</small>
       </div>
       {!readonly && <div className="offer-actions">
         <button type="button" className="button button-success compact" onClick={() => onRespond(offer, 'ACCEPT')}>Accept</button>
