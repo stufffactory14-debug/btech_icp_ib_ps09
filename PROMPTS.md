@@ -6,3 +6,9 @@
 
 **Outcome:** Generated all 7 Mongoose schemas, JWT authentication & role-based middlewares, Founder startup/deck upload endpoints, and the demo database seeder.
 
+## Prompt 2 — AI Sharks, Deck Drafting & Turn Orchestration (Member B)
+**Prompt:**
+> Implement the Member B AI and deck workstream for Shark Tank Arena using ES modules, Zod, pdf-parse, and the configured Gemini JSON API. Add validated private evaluations/offers/shark moves, five original fictional personas, PDF-to-profile drafting with prompt-injection safeguards and timeouts, respectful shark-output moderation, one-repair structured shark responses, and fair Q&A speaker selection. Do not modify models, app entry points, or client files.
+
+**Outcome:** Added AI schemas and JSON Schema conversion, original persona prompts, Gemini-backed PDF profile drafting and shark move proposals, deterministic dialogue moderation, bounded/fair turn selection, and isolated unit tests.
+
