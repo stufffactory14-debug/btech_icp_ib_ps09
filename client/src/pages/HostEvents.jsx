@@ -4,18 +4,32 @@ import { Plus, Users } from 'lucide-react'
 import { events, sharks } from '../data/fixtures'
 import { Toast } from '../components/Shared'
 
+function readDemoValue(key, fallback) {
+  try {
+    const value = localStorage.getItem(key)
+    return value ? JSON.parse(value) : fallback
+  } catch {
+    return fallback
+  }
+}
+
 export default function HostEvents() {
-  const [list, setList] = useState(events)
+  const [list, setList] = useState(() => readDemoValue('arena:events', events))
   const [show, setShow] = useState(false)
   const [name, setName] = useState('')
   const [date, setDate] = useState('')
-  const [budgets, setBudgets] = useState(sharks.map(s => ({ id: s.id, name: s.name, budget: s.budget })))
+  const [budgets, setBudgets] = useState(() => readDemoValue('arena:shark-budgets', sharks.map(s => ({ id: s.id, name: s.name, budget: s.budget }))))
   const [toast, setToast] = useState(null)
   const create = (event) => {
     event.preventDefault()
     if (!name.trim()) return setToast({ type: 'error', message: 'Event name is required.' })
     if (budgets.some(item => !Number.isFinite(item.budget) || item.budget < 0)) return setToast({ type: 'error', message: 'Shark budgets must be zero or more.' })
-    setList(current => [{ id: String(Date.now()), name: name.trim(), date: date ? new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }).toUpperCase() : 'JAN 12', time: '7:00 PM', code: `LIVE${current.length + 10}`, pitches: 0 }, ...current])
+    setList(current => {
+      const next = [{ id: String(Date.now()), name: name.trim(), date: date ? new Date(`${date}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }).toUpperCase() : 'JAN 12', time: '7:00 PM', code: `LIVE${current.length + 10}`, pitches: 0 }, ...current]
+      localStorage.setItem('arena:events', JSON.stringify(next))
+      return next
+    })
+    localStorage.setItem('arena:shark-budgets', JSON.stringify(budgets))
     setName('')
     setDate('')
     setShow(false)
