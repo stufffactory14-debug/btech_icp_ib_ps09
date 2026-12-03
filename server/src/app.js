@@ -5,6 +5,9 @@ import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import authRoutes from './routes/auth.routes.js';
 import startupRoutes from './routes/startup.routes.js';
+import eventRoutes from './routes/event.routes.js';
+import pitchRoutes from './routes/pitch.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 const app = express();
 const uploadsDirectory = fileURLToPath(new URL('../uploads/', import.meta.url));
@@ -30,6 +33,9 @@ app.get('/api/v1/health', (req, res) => {
 
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/startups', startupRoutes);
+app.use('/api/v1/events', eventRoutes);
+app.use('/api/v1/pitches', pitchRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
