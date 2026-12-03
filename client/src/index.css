@@ -267,3 +267,30 @@ h1, h2, h3, p { margin-top: 0; }
   .outcome-banner { grid-template-columns:auto 1fr; }
   .outcome-banner p { grid-column:1/-1; justify-self:start; }
 }
+
+@media (max-width:420px) {
+  .topbar { padding: 0 10px; }
+  .brand { gap: 6px; font-size: 11px; letter-spacing: .08em; }
+  .brand-mark { width: 30px; height: 30px; }
+  .main-nav { gap: 8px; font-size: 11px; }
+  .topbar > .button { min-height: 36px; padding: 7px 9px; font-size: 11px; }
+  .page { width: calc(100% - 24px); }
+  .page-header { align-items: flex-start; flex-direction: column; }
+  .page-header .button { white-space: normal; }
+  .hero-copy h1 { font-size: clamp(42px, 13vw, 54px); }
+  .hero-actions .button { padding: 10px 12px; font-size: 13px; }
+  .landing-section { width: calc(100% - 24px); }
+  .section-heading { align-items: flex-start; gap: 10px; }
+  .live-badge { max-width: 112px; text-align: center; }
+  .join-card { padding: 20px; }
+  .create-card, .profile-card, .valuation-card, .metrics-card { padding: 16px; }
+  .shark-panel { width: calc(100% - 24px); grid-template-columns: repeat(5, 112px); }
+  .stage-grid { width: calc(100% - 24px); }
+  .phase-banner { gap: 8px; }
+  .phase-banner b { font-size: 10px; }
+  .phase-banner small { font-size: 9px; }
+  .auth-card { padding: 24px 18px; }
+  .host-event { padding: 12px; gap: 10px; }
+  .budget-grid { gap: 8px; }
+  .outcome-banner { padding: 16px; }
+}
