@@ -18,6 +18,7 @@ export default function Layout({ children }) {
       </Link>
       <nav className="main-nav" aria-label="Primary navigation">
         <NavLink to="/founder">Founder</NavLink>
+        {role === 'FOUNDER' && <NavLink to="/founder/practice">Practice</NavLink>}
         {role === 'HOST' && <NavLink to="/host/events">Host</NavLink>}
         <NavLink to="/scorecard/demo">Scorecard</NavLink>
       </nav>
