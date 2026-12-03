@@ -1,3 +1,4 @@
+#Importing necessary functions from stage.handlers/
 import { pitchRoomName, sanitizePublicPayload } from './stage.handlers.js';
 
 const REACTION_EVENT = 'audience:reaction';
@@ -89,7 +90,6 @@ export function registerAudienceHandlers(io, socket, {
       respond(socket, acknowledge, responseError(error));
     }
   });
-
   socket.on('audience:vote', async (payload = {}, acknowledge) => {
     try {
       const deviceHash = getDeviceHash(socket);
